@@ -20,8 +20,11 @@ class Swatch():
 def main():
     pygame.init()
     pygame.display.set_caption("Color Conversion Tool")
-    screen = pygame.display.set_mode((1280, 720))
+    resolution = (1280, 720)
+    screen = pygame.display.set_mode(resolution)
     clock = pygame.time.Clock()
+
+    swatch = Swatch(resolution)
 
     running = True
     while running:
@@ -29,7 +32,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
         screen.fill((45, 45, 45))
-        Swatch.draw_square(screen)
+        swatch.draw_square(screen)
         pygame.display.flip()
         clock.tick(60)
 
