@@ -3,10 +3,14 @@ import pygame
 
 class Swatch():
 
-    def __init__(self, color):
-        self.color = color
+    def player_input(self):
+        self.red = int(input("Give me a red value (0-255): "))
+        self.green = int(input("Give me a green value (0-255): "))
+        self.blue = int(input("Give me a blue value (0-255): "))
 
-    
+    def draw_square(self, surface):
+        player = pygame.Rect(150, 150, 50, 50)
+        
 
 
 def main():
@@ -21,6 +25,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
         screen.fill((45, 45, 45))
+        Swatch.draw_square(screen)
         pygame.display.flip()
         clock.tick(60)
 
