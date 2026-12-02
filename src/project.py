@@ -3,6 +3,9 @@ import pygame
 
 class Swatch():
 
+    def __init__(self, screen_res):
+        self.screen_res = screen_res
+    
     def player_input(self):
         self.red = int(input("Give me a red value (0-255): "))
         self.green = int(input("Give me a green value (0-255): "))
