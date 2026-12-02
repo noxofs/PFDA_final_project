@@ -10,6 +10,7 @@ class Swatch():
 
     def draw_square(self, surface):
         player = pygame.Rect(150, 150, 50, 50)
+        pygame.draw.rect(surface, (self.red, self.green, self.blue), player)
         
 
 
