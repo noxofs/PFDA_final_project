@@ -5,15 +5,10 @@ class Swatch():
 
     def __init__(self, screen_res):
         self.screen_res = screen_res
-    
-    def player_input(self):
-        self.red = int(input("Give me a red value (0-255): "))
-        self.green = int(input("Give me a green value (0-255): "))
-        self.blue = int(input("Give me a blue value (0-255): "))
 
     def draw_square(self, surface):
         player = pygame.Rect(150, 150, 50, 50)
-        pygame.draw.rect(surface, (self.red, self.green, self.blue), player)
+        pygame.draw.rect(surface, ((int(input("Give me a red value (0-255): "))), (int(input("Give me a green value (0-255): "))), (int(input("Give me a blue value (0-255): ")))), player)
         
 
 
