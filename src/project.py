@@ -6,9 +6,8 @@ class Swatch():
     def __init__(self, screen_res):
         self.screen_res = screen_res
 
-    def draw_square(self, surface):
+    def draw_square(self, surface, user_color):
         square = pygame.Rect(960, 150, 200, 200)
-        user_color = input("Give me a hex code (ex. #FFFFFF): ")
         pygame.draw.rect(surface, user_color, square)   
 
 
@@ -18,6 +17,7 @@ def main():
     resolution = (1280, 720)
     screen = pygame.display.set_mode(resolution)
     clock = pygame.time.Clock()
+    color = input("Give me a hex code (ex. #FFFFFF): ")
 
     swatch = Swatch(resolution)
 
@@ -27,7 +27,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
         screen.fill((45, 45, 45))
-        swatch.draw_square(screen)
+        swatch.draw_square(screen, color)
         pygame.display.flip()
         clock.tick(60)
 
