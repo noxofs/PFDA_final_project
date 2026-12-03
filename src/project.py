@@ -11,6 +11,12 @@ class Swatch():
         pygame.draw.rect(surface, user_color, square)   
 
 
+class Conversion():
+
+    def __init__(self):
+        print("Placeholder")
+
+
 def main():
     pygame.init()
     pygame.display.set_caption("Color Conversion Tool")
