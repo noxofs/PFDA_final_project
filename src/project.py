@@ -7,7 +7,7 @@ class Swatch():
         self.screen_res = screen_res
 
     def draw_square(self, surface):
-        square = pygame.Rect(150, 150, 50, 50)
+        square = pygame.Rect(960, 150, 200, 200)
         user_color = input("Give me a hex code (ex. #FFFFFF): ")
         pygame.draw.rect(surface, user_color, square)   
 
