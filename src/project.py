@@ -8,8 +8,7 @@ class Swatch():
 
     def draw_square(self, surface):
         player = pygame.Rect(150, 150, 50, 50)
-        pygame.draw.rect(surface, ((int(input("Give me a red value (0-255): "))), (int(input("Give me a green value (0-255): "))), (int(input("Give me a blue value (0-255): ")))), player)
-        return   
+        pygame.draw.rect(surface, ((int(input("Give me a red value (0-255): "))), (int(input("Give me a green value (0-255): "))), (int(input("Give me a blue value (0-255): ")))), player)   
 
 
 def main():
