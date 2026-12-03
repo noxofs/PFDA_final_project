@@ -3,15 +3,13 @@ import pygame
 
 class Swatch():
 
-    def __init__(self, screen_res, red=(255), green=(0), blue=(0)):
+    def __init__(self, screen_res):
         self.screen_res = screen_res
-        self.red = red
-        self.green = green
-        self.blue = blue
 
     def draw_square(self, surface):
-        player = pygame.Rect(150, 150, 50, 50)
-        pygame.draw.rect(surface, (self.red, self.green, self.blue), player)   
+        square = pygame.Rect(150, 150, 50, 50)
+        user_color = input("Give me a hex code (ex. #FFFFFF): ")
+        pygame.draw.rect(surface, user_color, square)   
 
 
 def main():
