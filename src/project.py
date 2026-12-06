@@ -34,11 +34,11 @@ class Conversion():
         # run through each pair and calculate r, g, and b
         # formula is ((1st_Digit * 16) + 2nd digit)
         self.letter_to_number(red)
-        self.red_amount = ((int(self.pair_one))*16)+(int(self.pair_two))
+        self.red_amount = self.formula
         self.letter_to_number(green)
-        self.green_amount = ((int(self.pair_one))*16)+(int(self.pair_two))
+        self.green_amount = self.formula
         self.letter_to_number(blue)
-        self.blue_amount = ((int(self.pair_one))*16)+(int(self.pair_two))
+        self.blue_amount = self.formula
         print(self.red_amount, self.green_amount, self.blue_amount)
 
     def letter_to_number(self, string):
@@ -72,6 +72,8 @@ class Conversion():
                 self.pair_two.replace(self.pair_two[idx], "14")
             if idx == "F" or "f":
                 self.pair_two.replace(self.pair_two[idx], "15")
+
+        self.formula = ((int(self.pair_one))*16)+(int(self.pair_two))
 
     # def percentage(self):
     #     red_percent = (float((self.red_amount)/255))*100
