@@ -28,7 +28,7 @@ def main():
     screen = pygame.display.set_mode(resolution)
     clock = pygame.time.Clock()
     color = input("Give me a hex code (ex. #FFFFFF): ")
-    text_font = pygame.font.SysFont("Arial", 50)
+    text_font = pygame.font.SysFont("Arial", 35)
 
     swatch = Swatch(resolution)
     text = Text(resolution)
