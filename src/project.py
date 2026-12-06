@@ -27,6 +27,10 @@ class Conversion():
         print("text")
 
     def hex_to_rgb(self, hex):
+        # strip # from hex
+        # split hex into 3 pairs of 2 (XX, XX, XX)
+        # run through each pair and calculate r, g, and b
+        # formula is ((1st_Digit * 16) + 2nd digit)
         print("text")
 
 
