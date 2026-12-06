@@ -11,7 +11,7 @@ class Swatch():
         pygame.draw.rect(surface, user_color, square)   
 
 
-class Conversion():
+class Text():
 
     def __init__(self, screen):
         self.screen = screen
@@ -31,7 +31,7 @@ def main():
     text_font = pygame.font.SysFont("Arial", 50)
 
     swatch = Swatch(resolution)
-    conversion = Conversion(resolution)
+    text = Text(resolution)
 
     running = True
     while running:
@@ -40,7 +40,7 @@ def main():
                 running = False
         screen.fill((45, 45, 45))
         swatch.draw_square(screen, color)
-        conversion.draw_text("placeholder", text_font)
+        text.draw_text("placeholder", text_font)
         pygame.display.flip()
         clock.tick(60)
 
