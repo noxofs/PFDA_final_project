@@ -21,6 +21,12 @@ class Text():
         screen.blit(text_on_screen, (x, y))
 
 
+class Conversion():
+
+    def __init__(self):
+        print("text")
+
+
 def main():
     pygame.init()
     pygame.display.set_caption("Color Conversion Tool")
