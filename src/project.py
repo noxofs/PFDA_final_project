@@ -18,6 +18,7 @@ class Conversion():
 
     def draw_text(self, text, font, text_color=(36, 36, 36), x=200, y=200):
         text_on_screen = font.render(text, True, text_color)
+        self.screen.blit(text_on_screen, (x, y))
 
 
 def main():
