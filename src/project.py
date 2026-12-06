@@ -34,7 +34,8 @@ class Conversion():
         # run through each pair and calculate r, g, and b
         # formula is ((1st_Digit * 16) + 2nd digit)
         red_amount = ((int(red[0:1]))*16)+(int(red[1:2]))
-        print(red_amount)
+        green_amount = ((int(green[0:1]))*16)+(int(green[1:2]))
+        blue_amount = ((int(blue[0:1]))*16)+(int(blue[1:2]))
 
 
 def main():
