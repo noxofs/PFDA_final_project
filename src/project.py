@@ -16,7 +16,7 @@ class Text():
     def __init__(self, screen_res):
         self.screen_res = screen_res
 
-    def draw_text(self, screen, text, font, text_color=(36, 36, 36), x=200, y=200):
+    def draw_text(self, screen, text, font, text_color=(20, 20, 20), x=100, y=100):
         text_on_screen = font.render(text, True, text_color)
         screen.blit(text_on_screen, (x, y))
 
