@@ -7,7 +7,7 @@ class Swatch():
         self.screen_res = screen_res
 
     def draw_square(self, surface, user_color):
-        square = pygame.Rect(650, 210, 300, 300)
+        square = pygame.Rect(550, 210, 300, 300)
         pygame.draw.rect(surface, user_color, square)   
 
 
