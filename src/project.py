@@ -17,7 +17,7 @@ class Conversion():
         print("Placeholder")
 
     def draw_text(self, text, font, text_color=(36, 36, 36), x=200, y=200):
-        print("placeholder")
+        text_on_screen = font.render(text, True, text_color)
 
 
 def main():
