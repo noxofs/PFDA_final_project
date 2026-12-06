@@ -28,11 +28,11 @@ class Conversion():
 
     def hex_to_rgb(self, hex):
         # strip # from hex
+        stripped_hex = hex.replace("#", "")
         # split hex into 3 pairs of 2 (XX, XX, XX)
+        red, green, blue = stripped_hex[0:2], stripped_hex[2:4], stripped_hex[4:-1]
         # run through each pair and calculate r, g, and b
         # formula is ((1st_Digit * 16) + 2nd digit)
-        stripped_hex = hex.replace("#", "")
-        print(stripped_hex)
 
 
 def main():
