@@ -46,32 +46,32 @@ class Conversion():
         self.pair_one, self.pair_two = string[0:1], string[1:2]
         # convert letters to their number value
         for idx in range(len(self.pair_one)):
-            if idx == "A" or "a":
-                self.pair_one.replace(idx, "10")
+            if self.pair_one[idx] == "A" or "a":
+                self.pair_one.replace(self.pair_one[idx], "10")
             if idx == "B" or "b":
-                self.pair_one.replace(idx, "11")
+                self.pair_one.replace(self.pair_one[idx], "11")
             if idx == "C" or "c":
-                self.pair_one.replace(idx, "12")
+                self.pair_one.replace(self.pair_one[idx], "12")
             if idx == "D" or "d":
-                self.pair_one.replace(idx, "13")
+                self.pair_one.replace(self.pair_one[idx], "13")
             if idx == "E" or "e":
-                self.pair_one.replace(idx, "14")
+                self.pair_one.replace(self.pair_one[idx], "14")
             if idx == "F" or "f":
-                self.pair_one.replace(idx, "15")
+                self.pair_one.replace(self.pair_one[idx], "15")
 
         for idx in range(len(self.pair_two)):
-            if idx == "A" or "a":
-                self.pair_two.replace(idx, "10")
+            if self.pair_two[idx] == "A" or "a":
+                self.pair_two.replace(self.pair_two[idx], "10")
             if idx == "B" or "b":
-                self.pair_two.replace(idx, "11")
+                self.pair_two.replace(self.pair_two[idx], "11")
             if idx == "C" or "c":
-                self.pair_two.replace(idx, "12")
+                self.pair_two.replace(self.pair_two[idx], "12")
             if idx == "D" or "d":
-                self.pair_two.replace(idx, "13")
+                self.pair_two.replace(self.pair_two[idx], "13")
             if idx == "E" or "e":
-                self.pair_two.replace(idx, "14")
+                self.pair_two.replace(self.pair_two[idx], "14")
             if idx == "F" or "f":
-                self.pair_two.replace(idx, "15")
+                self.pair_two.replace(self.pair_two[idx], "15")
 
     # def percentage(self):
     #     red_percent = (float((self.red_amount)/255))*100
