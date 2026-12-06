@@ -13,7 +13,14 @@ class Swatch():
 
 class Conversion():
 
-    def __init__(self):
+    def __init__(self, text, font, text_color=(36, 36, 36), x=200, y=200):
+        self.text = text
+        self.font = font
+        self.tcolor = text_color
+        self.xpos = x
+        self.ypos = y
+
+    def draw_text(self):
         print("Placeholder")
 
 
