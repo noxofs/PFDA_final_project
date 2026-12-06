@@ -33,25 +33,45 @@ class Conversion():
         red, green, blue = stripped_hex[0:2], stripped_hex[2:4], stripped_hex[4:7]
         # run through each pair and calculate r, g, and b
         # formula is ((1st_Digit * 16) + 2nd digit)
-        self.red_amount = ((int(red[0:1]))*16)+(int(red[1:2]))
-        self.green_amount = ((int(green[0:1]))*16)+(int(green[1:2]))
-        self.blue_amount = ((int(blue[0:1]))*16)+(int(blue[1:2]))
+        self.letter_to_number(red)
+        self.red_amount = ((int(self.pair_one))*16)+(int(self.pair_two))
+        self.letter_to_number(green)
+        self.green_amount = ((int(self.pair_one))*16)+(int(self.pair_two))
+        self.letter_to_number(blue)
+        self.blue_amount = ((int(self.pair_one))*16)+(int(self.pair_two))
+        print(self.red_amount, self.green_amount, self.blue_amount)
 
     def letter_to_number(self, string):
+        # split string further
+        self.pair_one, self.pair_two = string[0:1], string[1:2]
         # convert letters to their number value
-        for idx in range(len(string)):
+        for idx in range(len(self.pair_one)):
             if idx == "A" or "a":
-                string.replace(idx, "10")
+                self.pair_one.replace(idx, "10")
             if idx == "B" or "b":
-                string.replace(idx, "11")
+                self.pair_one.replace(idx, "11")
             if idx == "C" or "c":
-                string.replace(idx, "12")
+                self.pair_one.replace(idx, "12")
             if idx == "D" or "d":
-                string.replace(idx, "13")
+                self.pair_one.replace(idx, "13")
             if idx == "E" or "e":
-                string.replace(idx, "14")
+                self.pair_one.replace(idx, "14")
             if idx == "F" or "f":
-                string.replace(idx, "15")
+                self.pair_one.replace(idx, "15")
+
+        for idx in range(len(self.pair_two)):
+            if idx == "A" or "a":
+                self.pair_two.replace(idx, "10")
+            if idx == "B" or "b":
+                self.pair_two.replace(idx, "11")
+            if idx == "C" or "c":
+                self.pair_two.replace(idx, "12")
+            if idx == "D" or "d":
+                self.pair_two.replace(idx, "13")
+            if idx == "E" or "e":
+                self.pair_two.replace(idx, "14")
+            if idx == "F" or "f":
+                self.pair_two.replace(idx, "15")
 
     # def percentage(self):
     #     red_percent = (float((self.red_amount)/255))*100
