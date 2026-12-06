@@ -13,12 +13,12 @@ class Swatch():
 
 class Text():
 
-    def __init__(self, screen):
-        self.screen = screen
+    def __init__(self, screen_res):
+        self.screen_res = screen_res
 
-    def draw_text(self, text, font, text_color=(36, 36, 36), x=200, y=200):
+    def draw_text(self, screen, text, font, text_color=(36, 36, 36), x=200, y=200):
         text_on_screen = font.render(text, True, text_color)
-        self.screen.blit(text_on_screen, (x, y))
+        screen.blit(text_on_screen, (x, y))
 
 
 def main():
@@ -40,7 +40,7 @@ def main():
                 running = False
         screen.fill((45, 45, 45))
         swatch.draw_square(screen, color)
-        text.draw_text("placeholder", text_font)
+        text.draw_text(screen, "placeholder", text_font)
         pygame.display.flip()
         clock.tick(60)
 
