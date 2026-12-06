@@ -23,15 +23,16 @@ class Text():
 
 class Conversion():
 
-    def __init__(self):
-        print("text")
+    def __init__(self, screen_res):
+        self.screen_res = screen_res
 
     def hex_to_rgb(self, hex):
         # strip # from hex
         # split hex into 3 pairs of 2 (XX, XX, XX)
         # run through each pair and calculate r, g, and b
         # formula is ((1st_Digit * 16) + 2nd digit)
-        print("text")
+        stripped_hex = hex.replace("#", "")
+        print(stripped_hex)
 
 
 def main():
@@ -45,6 +46,7 @@ def main():
 
     swatch = Swatch(resolution)
     text = Text(resolution)
+    conversion = Conversion(resolution)
 
     running = True
     while running:
@@ -54,6 +56,7 @@ def main():
         screen.fill((45, 45, 45))
         swatch.draw_square(screen, color)
         text.draw_text(screen, "placeholder", text_font)
+        conversion.hex_to_rgb(color)
         pygame.display.flip()
         clock.tick(60)
 
