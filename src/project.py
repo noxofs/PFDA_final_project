@@ -28,8 +28,10 @@ def main():
     screen = pygame.display.set_mode(resolution)
     clock = pygame.time.Clock()
     color = input("Give me a hex code (ex. #FFFFFF): ")
+    text_font = pygame.font.SysFont("Arial", 50)
 
     swatch = Swatch(resolution)
+    conversion = Conversion(resolution)
 
     running = True
     while running:
@@ -38,6 +40,7 @@ def main():
                 running = False
         screen.fill((45, 45, 45))
         swatch.draw_square(screen, color)
+        conversion.draw_text("placeholder", text_font)
         pygame.display.flip()
         clock.tick(60)
 
