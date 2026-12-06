@@ -26,6 +26,9 @@ class Conversion():
     def __init__(self):
         print("text")
 
+    def hex_to_rgb(self, hex):
+        print("text")
+
 
 def main():
     pygame.init()
