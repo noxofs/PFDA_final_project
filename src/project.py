@@ -33,9 +33,12 @@ class Conversion():
         red, green, blue = stripped_hex[0:2], stripped_hex[2:4], stripped_hex[4:7]
         # run through each pair and calculate r, g, and b
         # formula is ((1st_Digit * 16) + 2nd digit)
-        red_amount = ((int(red[0:1]))*16)+(int(red[1:2]))
-        green_amount = ((int(green[0:1]))*16)+(int(green[1:2]))
-        blue_amount = ((int(blue[0:1]))*16)+(int(blue[1:2]))
+        self.red_amount = ((int(red[0:1]))*16)+(int(red[1:2]))
+        self.green_amount = ((int(green[0:1]))*16)+(int(green[1:2]))
+        self.blue_amount = ((int(blue[0:1]))*16)+(int(blue[1:2]))
+
+    def percentage(self):
+        red_percent = (float((self.red_amount)/255))*100
 
 
 def main():
