@@ -30,9 +30,10 @@ class Conversion():
         # strip # from hex
         stripped_hex = hex.replace("#", "")
         # split hex into 3 pairs of 2 (XX, XX, XX)
-        red, green, blue = stripped_hex[0:2], stripped_hex[2:4], stripped_hex[4:-1]
+        red, green, blue = stripped_hex[0:2], stripped_hex[2:4], stripped_hex[4:7]
         # run through each pair and calculate r, g, and b
         # formula is ((1st_Digit * 16) + 2nd digit)
+        red_amount = int(((red[0:1])*16)+red[1:2])
 
 
 def main():
