@@ -214,7 +214,7 @@ def main():
         swatch.draw_square(screen, anal_color2, 660, 430, 150, 150)
 
         harmonies.triadic(hsv.h_new, hsv.s_new, hsv.v_new)
-        text.draw_text(screen, "Triadic", font_small, text_col, 915, 380)
+        text.draw_text(screen, "Triadic", font_small, text_col, 970, 380)
         text.draw_text(screen, harmonies.tri_1, font_small, text_col, 865, 600)
         text.draw_text(screen, harmonies.tri_2, font_small, text_col, 1050, 600)
         tri_color1 = pygame.Color(0, 0, 0)
