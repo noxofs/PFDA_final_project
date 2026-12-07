@@ -91,6 +91,8 @@ class HSV():
         s_new = s * 100
         v_new = v * 100
 
+        print(h, s, v)
+
 
 def main():
     pygame.init()
@@ -106,6 +108,7 @@ def main():
     swatch = Swatch(resolution)
     text = Text(resolution)
     conversion = Conversion(resolution)
+    hsv = HSV(resolution)
 
 
     running = True
@@ -118,7 +121,10 @@ def main():
         text.draw_text(screen, color, text_font, text_col, 170, 500)
         conversion.hex_to_rgb(color)
         rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
-        text.draw_text(screen, rgb_amount, text_font, text_col, 155, 600)
+        text.draw_text(screen, rgb_amount, text_font, text_col, 155, 550)
+        hsv.rgb_to_hsv(conversion.red_amount, conversion.green_amount, conversion.blue_amount)
+        hsv_values = str(hsv.h_new) + ", " + str(hsv.s_new) + ", " + str(hsv.v_new)
+        text.draw_text(screen, hsv_values, text_font, text_col, 155, 600)
         pygame.display.flip()
         clock.tick(60)
 
