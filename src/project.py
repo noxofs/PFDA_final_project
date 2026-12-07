@@ -87,9 +87,9 @@ class HSV():
 
         h, s, v = colorsys.rgb_to_hsv(r_divided, g_divided, b_divided)
 
-        self.h_new = h * 360
-        self.s_new = s * 100
-        self.v_new = v * 100
+        self.h_new = round(h * 360)
+        self.s_new = round(s * 100)
+        self.v_new = round(v * 100)
 
 
 def main():
