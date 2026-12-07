@@ -94,19 +94,21 @@ class HSV():
 
 class Harmonies():
 
-    def __init__(self):
+    def __init__(self, screen_res):
+        self.screen_res = screen_res
+
+    def complimentary(self, h, s, v):
+        hue = (((h + 180) % 360) + 360) % 360
+
+        self.hsv_compl = str(hue) + ", " + str(s) + ", " + str(v)
+
+    def split_complimentary(self, h, s, v):
         pass
 
-    def complimentary():
+    def analogous(self, h, s, v):
         pass
 
-    def split_complimentary():
-        pass
-
-    def analogous():
-        pass
-
-    def triadic():
+    def triadic(self, h, s, v):
         pass
 
 
