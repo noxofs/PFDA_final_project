@@ -75,6 +75,11 @@ class Conversion():
         self.formula = ((int(pair_one))*16)+(int(pair_two))
 
 
+class HSV():
+
+    def __init__(self):
+        pass
+
 def main():
     pygame.init()
     pygame.display.set_caption("Color Conversion Tool")
