@@ -77,10 +77,10 @@ class Conversion():
 
 class HSV():
 
-    def __init__(self):
-        pass
+    def __init__(self, screen_res):
+        self.screen_res = screen_res
 
-    def rgb_to_hsv(self):
+    def rgb_to_hsv(self, r, g, b):
         pass
 
 
