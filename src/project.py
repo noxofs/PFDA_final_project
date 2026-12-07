@@ -188,10 +188,10 @@ def main():
 
         harmonies.complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
         text.draw_text(screen, "Complimentary", font_small, text_col, 575, 75)
-        text.draw_text(screen, harmonies.hsv_compl, font_small, text_col, 600, 305)
+        text.draw_text(screen, harmonies.hsv_compl, font_small, text_col, 590, 305)
         compl_color = pygame.Color(0, 0, 0)
         compl_color.hsva = (harmonies.hue_compl, hsv.s_new, hsv.v_new, 100)
-        swatch.draw_square(screen, compl_color, 550, 105, 200, 200)
+        swatch.draw_square(screen, compl_color, 570, 120, 150, 150)
 
         harmonies.split_complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
         text.draw_text(screen, "Split Complimentary", font_small, text_col, 915, 75)
