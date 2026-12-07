@@ -117,7 +117,11 @@ class Harmonies():
         self.anal_2 = str(hue2) + ", " + str(s) + ", " + str(v)
 
     def triadic(self, h, s, v):
-        pass
+        hue1 = (((h + 120) % 360) + 360) % 360
+        hue2 = (((h + 240) % 360) + 360) % 360
+        
+        self.tri_1 = str(hue1) + ", " + str(s) + ", " + str(v)
+        self.tri_2 = str(hue2) + ", " + str(s) + ", " + str(v)
 
 
 def main():
