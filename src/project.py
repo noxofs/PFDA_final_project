@@ -16,7 +16,7 @@ class Text():
     def __init__(self, screen_res):
         self.screen_res = screen_res
 
-    def draw_text(self, screen, text, font, text_color=(15, 15, 15), x=150, y=100):
+    def draw_text(self, screen, text, font, text_color, x=150, y=100):
         text_on_screen = font.render(text, True, text_color)
         screen.blit(text_on_screen, (x, y))
 
@@ -74,11 +74,6 @@ class Conversion():
 
         self.formula = ((int(pair_one))*16)+(int(pair_two))
 
-    def percentage(self):
-        self.red_percent = (float((self.red_amount)/255))*100
-        self.green_percent = (float((self.green_amount)/255))*100
-        self.blue_percent = (float((self.blue_amount)/255))*100
-
 
 def main():
     pygame.init()
@@ -88,6 +83,7 @@ def main():
     clock = pygame.time.Clock()
     color = input("Give me a hex code in all caps (ex. #FFFFFF): ")
     text_font = pygame.font.SysFont("Arial", 35)
+    text_col = (15, 15, 15)
 
     swatch = Swatch(resolution)
     text = Text(resolution)
@@ -103,7 +99,7 @@ def main():
         swatch.draw_square(screen, color)
         conversion.hex_to_rgb(color)
         rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
-        text.draw_text(screen, rgb_amount, text_font)
+        text.draw_text(screen, rgb_amount, text_font, text_col)
         pygame.display.flip()
         clock.tick(60)
 
