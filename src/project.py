@@ -213,6 +213,17 @@ def main():
         swatch.draw_square(screen, anal_color1, 480, 430, 150, 150)
         swatch.draw_square(screen, anal_color2, 660, 430, 150, 150)
 
+        harmonies.triadic(hsv.h_new, hsv.s_new, hsv.v_new)
+        text.draw_text(screen, "Triadic", font_small, text_col, 915, 380)
+        text.draw_text(screen, harmonies.tri_1, font_small, text_col, 865, 600)
+        text.draw_text(screen, harmonies.tri_2, font_small, text_col, 1050, 600)
+        tri_color1 = pygame.Color(0, 0, 0)
+        tri_color1.hsva = (harmonies.hue1_tri, hsv.s_new, hsv.v_new, 100)
+        tri_color2 = pygame.Color(0, 0, 0)
+        tri_color2.hsva = (harmonies.hue2_tri, hsv.s_new, hsv.v_new, 100)
+        swatch.draw_square(screen, tri_color1, 840, 430, 150, 150)
+        swatch.draw_square(screen, tri_color2, 1020, 430, 150, 150)
+
         pygame.display.flip()
         clock.tick(60)
 
