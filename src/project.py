@@ -81,11 +81,7 @@ class HSV():
         self.screen_res = screen_res
 
     def rgb_to_hsv(self, r, g, b):
-        r_divided = r/255.0
-        g_divided = g/255.0
-        b_divided = b/255.0
-
-        h, s, v = colorsys.rgb_to_hsv(r_divided, g_divided, b_divided)
+        h, s, v = colorsys.rgb_to_hsv(r/255, g/255, b/255)
 
         self.h_new = round(h * 360)
         self.s_new = round(s * 100)
@@ -98,30 +94,32 @@ class Harmonies():
         self.screen_res = screen_res
 
     def complimentary(self, h, s, v):
-        hue = (((h + 180) % 360) + 360) % 360
+        self.hue_compl = (((h + 180) % 360) + 360) % 360
 
-        self.hsv_compl = str(hue) + ", " + str(s) + ", " + str(v)
+        self.hsv_compl = str(self.hue_compl) + ", " + str(s) + ", " + str(v)
+
+        # print(self.hsv_compl)
 
     def split_complimentary(self, h, s, v):
-        hue1 = (((h + 150) % 360) + 360) % 360
-        hue2 = (((h + 210) % 360) + 360) % 360
+        self.hue1_spl = (((h + 150) % 360) + 360) % 360
+        self.hue2_spl = (((h + 210) % 360) + 360) % 360
         
-        self.s_compl_1 = str(hue1) + ", " + str(s) + ", " + str(v)
-        self.s_compl_2 = str(hue2) + ", " + str(s) + ", " + str(v)
+        self.s_compl_1 = str(self.hue1_spl) + ", " + str(s) + ", " + str(v)
+        self.s_compl_2 = str(self.hue2_spl) + ", " + str(s) + ", " + str(v)
 
     def analogous(self, h, s, v):
-        hue1 = (((h + 30) % 360) + 360) % 360
-        hue2 = (((h - 30) % 360) + 360) % 360
+        self.hue1_anal = (((h + 30) % 360) + 360) % 360
+        self.hue2_anal = (((h - 30) % 360) + 360) % 360
         
-        self.anal_1 = str(hue1) + ", " + str(s) + ", " + str(v)
-        self.anal_2 = str(hue2) + ", " + str(s) + ", " + str(v)
+        self.anal_1 = str(self.hue1_anal) + ", " + str(s) + ", " + str(v)
+        self.anal_2 = str(self.hue2_anal) + ", " + str(s) + ", " + str(v)
 
     def triadic(self, h, s, v):
-        hue1 = (((h + 120) % 360) + 360) % 360
-        hue2 = (((h + 240) % 360) + 360) % 360
+        self.hue1_tri = (((h + 120) % 360) + 360) % 360
+        self.hue2_tri = (((h + 240) % 360) + 360) % 360
         
-        self.tri_1 = str(hue1) + ", " + str(s) + ", " + str(v)
-        self.tri_2 = str(hue2) + ", " + str(s) + ", " + str(v)
+        self.tri_1 = str(self.hue1_tri) + ", " + str(s) + ", " + str(v)
+        self.tri_2 = str(self.hue2_tri) + ", " + str(s) + ", " + str(v)
 
 
 def main():
@@ -132,13 +130,14 @@ def main():
     clock = pygame.time.Clock()
     color = input("Give me a hex code in all caps (ex. #FFFFFF): ")
     text_font = pygame.font.SysFont("Arial", 35)
-    font_small = pygame.font.SysFont("Arial", 15)
+    font_small = pygame.font.SysFont("Arial", 20)
     text_col = (15, 15, 15)
 
     swatch = Swatch(resolution)
     text = Text(resolution)
     conversion = Conversion(resolution)
     hsv = HSV(resolution)
+    harmonies = Harmonies(resolution)
 
 
     running = True
@@ -147,14 +146,24 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
         screen.fill((50, 50, 50))
+
         swatch.draw_square(screen, color, 50, 50, 400, 400)
+
         text.draw_text(screen, color, text_font, text_col, 170, 500)
+
         conversion.hex_to_rgb(color)
         rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
         text.draw_text(screen, rgb_amount, text_font, text_col, 155, 550)
+        
         hsv.rgb_to_hsv(conversion.red_amount, conversion.green_amount, conversion.blue_amount)
         hsv_values = str(hsv.h_new) + ", " + str(hsv.s_new) + ", " + str(hsv.v_new)
         text.draw_text(screen, hsv_values, text_font, text_col, 155, 600)
+
+        # harmonies.complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
+        # text.draw_text(screen, harmonies.hsv_compl, font_small, text_col, 500, 50)
+        # compl_color = pygame.Color.hsva(harmonies.hue_compl, hsv.s_new, hsv.v_new)
+        # swatch.draw_square(screen, compl_color, 200, 60, 200, 200)
+
         pygame.display.flip()
         clock.tick(60)
 
