@@ -81,7 +81,9 @@ class HSV():
         self.screen_res = screen_res
 
     def rgb_to_hsv(self, r, g, b):
-        pass
+        r_divided = r/255.0
+        g_divided = g/255.0
+        b_divided = b/255.0
 
 
 def main():
