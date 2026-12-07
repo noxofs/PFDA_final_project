@@ -110,7 +110,11 @@ class Harmonies():
         self.s_compl_2 = str(hue2) + ", " + str(s) + ", " + str(v)
 
     def analogous(self, h, s, v):
-        pass
+        hue1 = (((h + 30) % 360) + 360) % 360
+        hue2 = (((h - 30) % 360) + 360) % 360
+        
+        self.anal_1 = str(hue1) + ", " + str(s) + ", " + str(v)
+        self.anal_2 = str(hue2) + ", " + str(s) + ", " + str(v)
 
     def triadic(self, h, s, v):
         pass
