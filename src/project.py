@@ -95,7 +95,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
         screen.fill((50, 50, 50))
-        swatch.draw_square(screen, color, 50, 50, 500, 500)
+        swatch.draw_square(screen, color, 50, 50, 400, 400)
         text.draw_text(screen, color, text_font, text_col, 170, 500)
         conversion.hex_to_rgb(color)
         rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
