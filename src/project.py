@@ -80,6 +80,10 @@ class HSV():
     def __init__(self):
         pass
 
+    def rgb_to_hsv(self):
+        pass
+
+
 def main():
     pygame.init()
     pygame.display.set_caption("Color Conversion Tool")
