@@ -184,10 +184,11 @@ def main():
         hsv_values = str(hsv.h_new) + ", " + str(hsv.s_new) + ", " + str(hsv.v_new)
         text.draw_text(screen, hsv_values, text_font, text_col, 155, 600)
 
-        # harmonies.complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
-        # text.draw_text(screen, harmonies.hsv_compl, font_small, text_col, 500, 50)
-        # compl_color = pygame.Color.hsva(harmonies.hue_compl, hsv.s_new, hsv.v_new)
-        # swatch.draw_square(screen, compl_color, 200, 60, 200, 200)
+        harmonies.complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
+        text.draw_text(screen, harmonies.hsv_compl, font_small, text_col, 500, 50)
+        compl_color = pygame.Color(0, 0, 0)
+        compl_color.hsva = (harmonies.hue_compl, hsv.s_new, hsv.v_new, 100)
+        swatch.draw_square(screen, compl_color, 200, 60, 200, 200)
 
         pygame.display.flip()
         clock.tick(60)
