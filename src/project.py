@@ -1,5 +1,5 @@
 import pygame
-import colorsys
+# import colorsys
 
 
 class Swatch():
@@ -81,11 +81,36 @@ class HSV():
         self.screen_res = screen_res
 
     def rgb_to_hsv(self, r, g, b):
-        h, s, v = colorsys.rgb_to_hsv(r/255, g/255, b/255)
+        r = r/255
+        g = g/255
+        b = b/255
 
-        self.h_new = round(h * 360)
-        self.s_new = round(s * 100)
-        self.v_new = round(v * 100)
+        mx = max(r, g, b)
+        mn = min(r, g, b)
+        diff = mx - mn
+
+        # hue
+        if mx == mn:
+            h = 0
+        elif mx == r:
+            h = (60 * ((g - b)/diff) + 360) % 360
+        elif mx == g:
+            h = (60 * ((b - r)/diff) + 120) % 360
+        elif mx == b:
+            h = (60 * ((r - g)/diff) + 240) % 360
+
+        # saturation
+        if mx == 0:
+            s = 0
+        else:
+            s = (diff/mx) * 100
+
+        # value
+        v = mx * 100
+
+        self.h_new = round(h)
+        self.s_new = round(s)
+        self.v_new = round(v)
 
 
 class Harmonies():
