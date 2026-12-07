@@ -174,15 +174,17 @@ def main():
 
         swatch.draw_square(screen, color, 50, 50, 400, 400)
 
-        text.draw_text(screen, color, text_font, text_col, 170, 500)
+        text.draw_text(screen, color, text_font, text_col, 170, 475)
 
         conversion.hex_to_rgb(color)
         rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
-        text.draw_text(screen, rgb_amount, text_font, text_col, 155, 550)
+        text.draw_text(screen, rgb_amount, text_font, text_col, 155, 525)
         
         hsv.rgb_to_hsv(conversion.red_amount, conversion.green_amount, conversion.blue_amount)
         hsv_values = str(hsv.h_new) + ", " + str(hsv.s_new) + ", " + str(hsv.v_new)
-        text.draw_text(screen, hsv_values, text_font, text_col, 155, 600)
+        text.draw_text(screen, hsv_values, text_font, text_col, 155, 575)
+
+        text.draw_text(screen, "1st num * 16 + 2nd num", text_font, text_col, 100, 625)
 
         harmonies.complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
         text.draw_text(screen, "Complimentary", font_small, text_col, 575, 75)
