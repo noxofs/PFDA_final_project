@@ -16,7 +16,7 @@ class Text():
     def __init__(self, screen_res):
         self.screen_res = screen_res
 
-    def draw_text(self, screen, text, font, text_color=(20, 20, 20), x=100, y=100):
+    def draw_text(self, screen, text, font, text_color=(15, 15, 15), x=150, y=100):
         text_on_screen = font.render(text, True, text_color)
         screen.blit(text_on_screen, (x, y))
 
@@ -93,6 +93,7 @@ def main():
     text = Text(resolution)
     conversion = Conversion(resolution)
 
+
     running = True
     while running:
         for event in pygame.event.get():
@@ -100,8 +101,9 @@ def main():
                 running = False
         screen.fill((45, 45, 45))
         swatch.draw_square(screen, color)
-        text.draw_text(screen, "placeholder", text_font)
         conversion.hex_to_rgb(color)
+        rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
+        text.draw_text(screen, rgb_amount, text_font)
         pygame.display.flip()
         clock.tick(60)
 
