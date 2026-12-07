@@ -40,6 +40,7 @@ class Conversion():
         self.letter_to_number(blue)
         self.blue_amount = self.formula
         # print(self.red_amount, self.green_amount, self.blue_amount)
+        self.percentage()
 
     def letter_to_number(self, string):
         # split string further
@@ -74,8 +75,9 @@ class Conversion():
         self.formula = ((int(pair_one))*16)+(int(pair_two))
 
     def percentage(self):
-        red_percent = (float((self.red_amount)/255))*100
-        print(red_percent)
+        self.red_percent = (float((self.red_amount)/255))*100
+        self.green_percent = (float((self.green_amount)/255))*100
+        self.blue_percent = (float((self.blue_amount)/255))*100
 
 
 def main():
