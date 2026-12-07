@@ -155,8 +155,8 @@ def main():
     clock = pygame.time.Clock()
     color = input("Give me a hex code in all caps (ex. #FFFFFF): ")
     text_font = pygame.font.SysFont("Arial", 35)
-    font_small = pygame.font.SysFont("Arial", 20)
-    text_col = (15, 15, 15)
+    font_small = pygame.font.SysFont("Arial", 25)
+    text_col = (10, 10, 10)
 
     swatch = Swatch(resolution)
     text = Text(resolution)
@@ -185,10 +185,11 @@ def main():
         text.draw_text(screen, hsv_values, text_font, text_col, 155, 600)
 
         harmonies.complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
-        text.draw_text(screen, harmonies.hsv_compl, font_small, text_col, 500, 50)
+        text.draw_text(screen, "Complimentary", font_small, text_col, 575, 50)
+        text.draw_text(screen, harmonies.hsv_compl, font_small, text_col, 600, 280)
         compl_color = pygame.Color(0, 0, 0)
         compl_color.hsva = (harmonies.hue_compl, hsv.s_new, hsv.v_new, 100)
-        swatch.draw_square(screen, compl_color, 200, 60, 200, 200)
+        swatch.draw_square(screen, compl_color, 550, 80, 200, 200)
 
         pygame.display.flip()
         clock.tick(60)
