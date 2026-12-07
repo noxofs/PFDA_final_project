@@ -39,45 +39,43 @@ class Conversion():
         self.green_amount = self.formula
         self.letter_to_number(blue)
         self.blue_amount = self.formula
-        print(self.red_amount, self.green_amount, self.blue_amount)
+        # print(self.red_amount, self.green_amount, self.blue_amount)
 
     def letter_to_number(self, string):
         # split string further
-        self.pair_one, self.pair_two = string[0:1], string[1:2]
+        pair_one, pair_two = string[0:1], string[1:2]
         # convert letters to their number value
-        for idx in range(len(self.pair_one)):
-            if self.pair_one[idx] == "A" or "a":
-                self.pair_one.replace(self.pair_one[idx], "10")
-            if idx == "B" or "b":
-                self.pair_one.replace(self.pair_one[idx], "11")
-            if idx == "C" or "c":
-                self.pair_one.replace(self.pair_one[idx], "12")
-            if idx == "D" or "d":
-                self.pair_one.replace(self.pair_one[idx], "13")
-            if idx == "E" or "e":
-                self.pair_one.replace(self.pair_one[idx], "14")
-            if idx == "F" or "f":
-                self.pair_one.replace(self.pair_one[idx], "15")
+        if pair_one == "A":
+            pair_one = "10"
+        if pair_one == "B":
+            pair_one = "11"
+        if pair_one == "C":
+            pair_one = "12"
+        if pair_one == "D":
+            pair_one = "13"
+        if pair_one == "E":
+            pair_one = "14"
+        if pair_one == "F":
+            pair_one = "15"
 
-        for idx in range(len(self.pair_two)):
-            if self.pair_two[idx] == "A" or "a":
-                self.pair_two.replace(self.pair_two[idx], "10")
-            if idx == "B" or "b":
-                self.pair_two.replace(self.pair_two[idx], "11")
-            if idx == "C" or "c":
-                self.pair_two.replace(self.pair_two[idx], "12")
-            if idx == "D" or "d":
-                self.pair_two.replace(self.pair_two[idx], "13")
-            if idx == "E" or "e":
-                self.pair_two.replace(self.pair_two[idx], "14")
-            if idx == "F" or "f":
-                self.pair_two.replace(self.pair_two[idx], "15")
+        if pair_two == "A":
+            pair_two = "10"
+        if pair_two == "B":
+            pair_two = "11"
+        if pair_two == "C":
+            pair_two = "12"
+        if pair_two == "D":
+            pair_two = "13"
+        if pair_two == "E":
+            pair_two = "14"
+        if pair_two == "F":
+            pair_two = "15"
 
-        self.formula = ((int(self.pair_one))*16)+(int(self.pair_two))
+        self.formula = ((int(pair_one))*16)+(int(pair_two))
 
-    # def percentage(self):
-    #     red_percent = (float((self.red_amount)/255))*100
-    #     print(red_percent)
+    def percentage(self):
+        red_percent = (float((self.red_amount)/255))*100
+        print(red_percent)
 
 
 def main():
@@ -86,7 +84,7 @@ def main():
     resolution = (1280, 720)
     screen = pygame.display.set_mode(resolution)
     clock = pygame.time.Clock()
-    color = input("Give me a hex code (ex. #FFFFFF): ")
+    color = input("Give me a hex code in all caps (ex. #FFFFFF): ")
     text_font = pygame.font.SysFont("Arial", 35)
 
     swatch = Swatch(resolution)
