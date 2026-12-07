@@ -82,6 +82,7 @@ def main():
     clock = pygame.time.Clock()
     color = input("Give me a hex code in all caps (ex. #FFFFFF): ")
     text_font = pygame.font.SysFont("Arial", 35)
+    font_small = pygame.font.SysFont("Arial", 15)
     text_col = (15, 15, 15)
 
     swatch = Swatch(resolution)
