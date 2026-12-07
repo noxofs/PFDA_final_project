@@ -85,6 +85,12 @@ class HSV():
         g_divided = g/255.0
         b_divided = b/255.0
 
+        h, s, v = colorsys.rgb_to_hsv(r_divided, g_divided, b_divided)
+
+        h_new = h * 360
+        s_new = s * 100
+        v_new = v * 100
+
 
 def main():
     pygame.init()
