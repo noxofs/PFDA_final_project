@@ -92,6 +92,12 @@ class HSV():
         self.v_new = round(v * 100)
 
 
+class Harmonies():
+
+    def __init__(self):
+        pass
+
+
 def main():
     pygame.init()
     pygame.display.set_caption("Color Conversion Tool")
