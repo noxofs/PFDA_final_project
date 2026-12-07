@@ -103,7 +103,11 @@ class Harmonies():
         self.hsv_compl = str(hue) + ", " + str(s) + ", " + str(v)
 
     def split_complimentary(self, h, s, v):
-        pass
+        hue1 = (((h + 150) % 360) + 360) % 360
+        hue2 = (((h + 210) % 360) + 360) % 360
+        
+        self.s_compl_1 = str(hue1) + ", " + str(s) + ", " + str(v)
+        self.s_compl_2 = str(hue2) + ", " + str(s) + ", " + str(v)
 
     def analogous(self, h, s, v):
         pass
