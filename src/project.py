@@ -191,6 +191,17 @@ def main():
         compl_color.hsva = (harmonies.hue_compl, hsv.s_new, hsv.v_new, 100)
         swatch.draw_square(screen, compl_color, 550, 80, 200, 200)
 
+        harmonies.split_complimentary(hsv.h_new, hsv.s_new, hsv.v_new)
+        text.draw_text(screen, "Split Complimentary", font_small, text_col, 800, 50)
+        text.draw_text(screen, harmonies.s_compl_1, font_small, text_col, 700, 280)
+        text.draw_text(screen, harmonies.s_compl_2, font_small, text_col, 800, 280)
+        s_compl_color1 = pygame.Color(0, 0, 0)
+        s_compl_color1.hsva = (harmonies.hue1_spl, hsv.s_new, hsv.v_new, 100)
+        s_compl_color2 = pygame.Color(0, 0, 0)
+        s_compl_color2.hsva = (harmonies.hue2_spl, hsv.s_new, hsv.v_new, 100)
+        swatch.draw_square(screen, s_compl_color1, 650, 80, 200, 200)
+        swatch.draw_square(screen, s_compl_color2, 900, 80, 200, 200)
+
         pygame.display.flip()
         clock.tick(60)
 
