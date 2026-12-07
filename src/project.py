@@ -97,6 +97,18 @@ class Harmonies():
     def __init__(self):
         pass
 
+    def complimentary():
+        pass
+
+    def split_complimentary():
+        pass
+
+    def analogous():
+        pass
+
+    def triadic():
+        pass
+
 
 def main():
     pygame.init()
