@@ -7,7 +7,7 @@ class Swatch():
         self.screen_res = screen_res
 
     def draw_square(self, surface, user_color):
-        square = pygame.Rect(550, 210, 300, 300)
+        square = pygame.Rect(50, 50, 400, 400)
         pygame.draw.rect(surface, user_color, square)   
 
 
@@ -40,7 +40,6 @@ class Conversion():
         self.letter_to_number(blue)
         self.blue_amount = self.formula
         # print(self.red_amount, self.green_amount, self.blue_amount)
-        self.percentage()
 
     def letter_to_number(self, string):
         # split string further
@@ -95,11 +94,12 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-        screen.fill((45, 45, 45))
+        screen.fill((50, 50, 50))
         swatch.draw_square(screen, color)
+        text.draw_text(screen, color, text_font, text_col, 165, 500)
         conversion.hex_to_rgb(color)
         rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
-        text.draw_text(screen, rgb_amount, text_font, text_col)
+        text.draw_text(screen, rgb_amount, text_font, text_col, 150, 600)
         pygame.display.flip()
         clock.tick(60)
 
