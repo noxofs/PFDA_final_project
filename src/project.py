@@ -6,8 +6,8 @@ class Swatch():
     def __init__(self, screen_res):
         self.screen_res = screen_res
 
-    def draw_square(self, surface, user_color):
-        square = pygame.Rect(50, 50, 400, 400)
+    def draw_square(self, surface, user_color, x, y, w, h):
+        square = pygame.Rect(x, y, w, h)
         pygame.draw.rect(surface, user_color, square)   
 
 
@@ -95,7 +95,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
         screen.fill((50, 50, 50))
-        swatch.draw_square(screen, color)
+        swatch.draw_square(screen, color, 50, 50, 500, 500)
         text.draw_text(screen, color, text_font, text_col, 170, 500)
         conversion.hex_to_rgb(color)
         rgb_amount = str(conversion.red_amount) + ", " + str(conversion.green_amount) + ", " + str(conversion.blue_amount)
